@@ -1,8 +1,7 @@
 import { siteConfig } from '../data/site';
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
+  
   return (
     <footer className="border-t border-stone-200 bg-stone-900 text-stone-300">
       <div className="mx-auto max-w-5xl px-4 py-14">
@@ -116,7 +115,7 @@ export default function Footer() {
         {/* Bottom Legal Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-stone-800 pt-6 text-xs text-stone-500 sm:flex-row">
           <p>
-            © {year} {siteConfig.legalName}. All rights reserved.
+            © 2027 {siteConfig.legalName}. All rights reserved.
           </p>
           <p>Mobile &amp; In-Home Pet Grooming · Boca Raton, FL</p>
         </div>
