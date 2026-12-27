@@ -3,8 +3,8 @@ import { siteConfig } from '../data/site';
 export default function Footer() {
   
   return (
-    <footer className="border-t border-stone-200 bg-stone-900 text-stone-300">
-      <div className="mx-auto max-w-5xl px-4 py-14">
+    <footer className="border-t border-[#18312f] bg-[#18312f] text-stone-300">
+      <div className="container-shell py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand & Contact */}
           <div className="sm:col-span-2 lg:col-span-1">
@@ -88,11 +88,11 @@ export default function Footer() {
           <div>
             <h3 className="text-sm font-semibold uppercase tracking-wider text-white">Hours</h3>
             <p className="mt-4 text-sm text-stone-400">
-              Monday – Saturday
+              {siteConfig.hours.displayDays}
               <br />
-              8:00 AM – 6:00 PM
+              {siteConfig.hours.displayTime}
             </p>
-            <p className="mt-2 text-xs text-stone-500">By appointment only · Sunday Closed</p>
+            <p className="mt-2 text-xs text-stone-500">{siteConfig.hours.note}</p>
             <div className="mt-6 flex flex-col gap-2">
               <a
                 href={siteConfig.smsHref}
@@ -115,7 +115,7 @@ export default function Footer() {
         {/* Bottom Legal Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-stone-800 pt-6 text-xs text-stone-500 sm:flex-row">
           <p>
-            © 2027 {siteConfig.legalName}. All rights reserved.
+            © 2026 {siteConfig.legalName}. All rights reserved.
           </p>
           <p>Mobile &amp; In-Home Pet Grooming · Boca Raton, FL</p>
         </div>

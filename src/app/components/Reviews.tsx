@@ -2,35 +2,26 @@ import { siteConfig } from '../data/site';
 
 export default function Reviews() {
   return (
-    <section id="reviews" className="bg-white py-16">
-      <div className="mx-auto max-w-5xl px-4">
-        <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
-            5-Star Local Care
-          </p>
-          <h2 className="mt-1 text-3xl font-bold tracking-tight">
-            Loved by Boca Raton Pet Parents
-          </h2>
+    <section id="reviews" aria-labelledby="reviews-heading" className="border-y border-[#dde5e1] bg-white">
+      <div className="container-shell section-pad">
+        <div className="section-heading">
+          <p className="section-kicker">From local pet parents</p>
+          <h2 id="reviews-heading">Boca Raton pet grooming reviews</h2>
         </div>
-
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="reviews-grid">
           {siteConfig.reviews.map((review) => (
-            <figure
-              key={`${review.name}-${review.area}`}
-              className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-stone-50 p-6"
-            >
+            <figure key={`${review.name}-${review.area}`} className="review-card">
               <div>
                 <div
-                  className="text-sm text-amber-500"
+                  className="review-stars"
+                  role="img"
                   aria-label={`${review.rating} out of 5 stars`}
                 >
                   {'★'.repeat(review.rating)}
                 </div>
-                <blockquote className="mt-3 text-sm leading-relaxed text-stone-700">
-                  “{review.quote}”
-                </blockquote>
+                <blockquote>“{review.quote}”</blockquote>
               </div>
-              <figcaption className="mt-4 border-t border-stone-200 pt-3 text-xs font-medium text-stone-600">
+              <figcaption>
                 <span className="font-semibold text-stone-900">{review.name}</span> · {review.area}{' '}
                 · {review.pet}
               </figcaption>

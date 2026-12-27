@@ -2,11 +2,12 @@ import { siteConfig } from '../data/site';
 
 export default function ServiceAreaMap() {
   return (
-    <section id="service-area" className="mx-auto max-w-5xl px-4 py-16">
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <div>
-          <h2 className="text-3xl font-bold tracking-tight">Proudly Serving Boca Raton</h2>
-          <p className="mt-3 text-stone-600">
+    <section id="service-area" aria-labelledby="service-area-heading" className="container-shell section-pad">
+      <div className="grid items-center gap-12 md:grid-cols-2">
+        <div className="split-heading">
+          <p className="section-kicker">Your neighborhood, our route</p>
+          <h2 id="service-area-heading">Mobile dog groomer serving Boca Raton</h2>
+          <p>
             We are a 100% mobile service—meaning we skip the shop overhead and bring a clean,
             climate-controlled grooming setup straight to your driveway.
           </p>

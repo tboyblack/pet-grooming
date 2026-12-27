@@ -1,4 +1,5 @@
 import QuoteForm from './components/QuoteForm';
+import Image from 'next/image';
 import Gallery from './components/Gallery';
 import ServiceAreaMap from './components/ServiceAreaMap';
 import Reviews from './components/Reviews';
@@ -10,154 +11,106 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
 
-const PHONE_DISPLAY = '(561) 555-0199';
-const PHONE_HREF = 'tel:+15615550199';
-const SMS_HREF = 'sms:+15615550199';
-
-const services = [
-  {
-    name: 'Full Groom',
-    price: 'Starting at $85',
-    description: 'Warm bath, blueberry facial, blow-dry, full haircut, nail trim, and ear cleaning.',
-  },
-  {
-    name: 'Bath & Tidy',
-    price: 'Starting at $60',
-    description: 'Bath, brush-out, sanitary/face/feet trim, nail trim, and ear cleaning.',
-  },
-  {
-    name: 'Puppy’s First Groom',
-    price: 'Starting at $50',
-    description: 'Gentle introduction to bathing, brushing, and dryer sounds for pups under 6 months.',
-  },
-  {
-    name: 'De-Shedding Add-On',
-    price: 'Starting at $25',
-    description: 'Specialized shampoo and undercoat removal to keep your home fur-free.',
-  },
-];
-
-const faqs = [
-  {
-    q: 'Do you need access to my water or electricity?',
-    a: 'No! Our grooming setup is self-contained with fresh warm water and onboard power. We just need a safe place to park.',
-  },
-  {
-    q: 'Which areas of Boca Raton do you cover?',
-    a: 'We serve East Boca, West Boca, Mizner Park, Boca Del Mar, and surrounding border neighborhoods.',
-  },
-  {
-    q: 'How long does an appointment take?',
-    a: 'Most grooms take 60 to 90 minutes depending on breed, size, and coat condition—one-on-one with no waiting in cages.',
-  },
-];
-
 export default function HomePage() {
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <Navbar />
-    <main>
+      <main id="main-content" className="overflow-hidden" tabIndex={-1}>
         {/* Hero */}
-<section className="mx-auto max-w-5xl px-4 py-12 sm:py-20">
-  <div className="grid items-center gap-10 md:grid-cols-2">
-    <div className="text-center md:text-left">
-      <p className="mb-3 inline-block rounded-full bg-teal-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-teal-800">
-        Serving Boca Raton, FL
-      </p>
-      <h1 className="text-4xl font-extrabold tracking-tight text-stone-900 sm:text-5xl">
-        Stress-Free Mobile Pet Grooming at Your Doorstep
-      </h1>
-      <p className="mt-4 text-lg text-stone-600">
-        We come right to your driveway. One-on-one care with no cages, no noisy salons, and no
-        car rides for your pup.
-      </p>
-      <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row md:justify-start">
-        <a
-          href="#quote"
-          className="rounded-lg bg-teal-700 px-6 py-3 text-base font-semibold text-white transition hover:bg-teal-800"
-        >
-          Request a Quote
-        </a>
-        <a
-          href={siteConfig.smsHref}
-          className="rounded-lg border border-stone-300 bg-white px-6 py-3 text-base font-semibold text-stone-800 transition hover:bg-stone-100"
-        >
-          Text Us a Photo
-        </a>
-      </div>
-    </div>
-
-    <div className="overflow-hidden rounded-3xl border border-stone-200 bg-stone-100 shadow-lg">
-      <img
-        src="/images/hero-dog-boca.webp"
-        alt="Happy freshly groomed dog in Boca Raton after a mobile grooming session"
-        className="aspect-[4/3] w-full object-cover md:aspect-square"
-      />
-    </div>
-  </div>
-</section>
-
-      {/* Trust Bar */}
-      <section className="border-y border-stone-200 bg-white py-6">
-        <div className="mx-auto flex max-w-5xl flex-wrap justify-center gap-6 px-4 text-sm font-medium text-stone-700">
-          <span>✓ Licensed &amp; Insured</span>
-          <span>✓ 1-on-1 Cage-Free Care</span>
-          <span>✓ East &amp; West Boca</span>
-          <span>✓ Gentle, Hypoallergenic Shampoos</span>
-        </div>
-      </section>
-
-<HowItWorks />
-
-      {/* Services */}
-      <section id="services" className="mx-auto max-w-5xl px-4 py-16">
-        <h2 className="text-center text-3xl font-bold tracking-tight">Services &amp; Starting Prices</h2>
-        <p className="mt-2 text-center text-sm text-stone-600">
-          Final price depends on breed, weight, and coat condition.
-        </p>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {services.map((service) => (
-            <div
-              key={service.name}
-              className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm"
-            >
-              <div className="flex items-baseline justify-between">
-                <h3 className="text-lg font-semibold">{service.name}</h3>
-                <span className="text-sm font-semibold text-teal-700">{service.price}</span>
-              </div>
-              <p className="mt-2 text-sm text-stone-600">{service.description}</p>
+        <section className="container-shell hero-shell">
+          <div>
+            <p className="section-kicker">Serving Boca Raton, FL</p>
+            <h1 className="hero-title">
+              Mobile dog grooming, <em>right at home in Boca Raton.</em>
+            </h1>
+            <p className="hero-copy">
+              Stress-free mobile grooming with no cages, no noisy salons, and no car rides.
+              One-on-one care comes directly to your driveway.
+            </p>
+            <div className="hero-actions">
+              <a href="#quote" className="btn-primary">
+                Request a free quote
+              </a>
+              <a href={siteConfig.smsHref} className="btn-secondary">
+                Text us a photo
+              </a>
             </div>
-          ))}
-        </div>
-      </section>
-      <Gallery />
+          </div>
 
-      {/* FAQ */}
-      <FaqAccordion />
+          <div className="hero-media">
+            <div className="hero-media-main">
+              <Image
+                src="/images/hero-dog-boca.webp"
+                alt="Happy freshly groomed dog in Boca Raton after a mobile grooming session"
+                fill
+                priority
+                sizes="(min-width: 900px) 42vw, 90vw"
+              />
+            </div>
+            <div className="hero-badge">
+              <strong>60–90</strong>
+              <span>Minutes · 1:1 care</span>
+            </div>
+          </div>
+        </section>
 
-      
+        {/* Trust Bar */}
+        <section className="trust-strip">
+          <div className="container-shell trust-inner">
+            <span className="trust-item"><span className="trust-dot" />Licensed &amp; insured</span>
+            <span className="trust-item"><span className="trust-dot" />1-on-1 cage-free care</span>
+            <span className="trust-item"><span className="trust-dot" />East &amp; west Boca</span>
+            <span className="trust-item"><span className="trust-dot" />Gentle shampoos</span>
+          </div>
+        </section>
 
-      <ServiceAreaMap />
+        <HowItWorks />
 
-      {/* Quote Form */}
-      <section id="quote" className="mx-auto max-w-2xl px-4 py-16">
-        <h2 className="text-center text-3xl font-bold tracking-tight">Request a Quote</h2>
-        <p className="mt-2 text-center text-sm text-stone-600">
-          Tell us about your dog and we’ll get back to you with a quote and open time slots.
-        </p>
-        <div className="mt-8 rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <QuoteForm />
-        </div>
-      </section>
+        {/* Services */}
+        <section id="services" aria-labelledby="services-heading" className="container-shell section-pad">
+          <div className="section-heading">
+            <p className="section-kicker">Popular services</p>
+            <h2 id="services-heading">Mobile pet grooming services and prices</h2>
+            <p>Final price depends on breed, weight, temperament, and coat condition.</p>
+          </div>
+          <div className="services-grid">
+            {siteConfig.services.map((service) => (
+              <article key={service.name} className="service-card">
+                <h3>{service.name}</h3>
+                <p>{service.description}</p>
+                <span className="service-price">{service.price} →</span>
+              </article>
+            ))}
+          </div>
+        </section>
+        <Gallery />
 
-      <Reviews />
+        {/* FAQ */}
+        <FaqAccordion />
 
+        <ServiceAreaMap />
+
+        {/* Quote Form */}
+        <section id="quote" aria-labelledby="quote-heading" className="container-shell section-pad">
+          <div className="mx-auto max-w-3xl">
+            <div className="section-heading">
+              <p className="section-kicker">Ready when you are</p>
+              <h2 id="quote-heading">Request a mobile grooming quote</h2>
+              <p>Tell us about your pup and we’ll send back pricing and open appointment times.</p>
+            </div>
+            <div className="quote-panel">
+              <QuoteForm />
+            </div>
+          </div>
+        </section>
+
+        <Reviews />
+      </main>
       <MobileActionBar />
-            
-
-      {/* Footer */}
       <Footer />
-    </main>
     </>
   );
 }

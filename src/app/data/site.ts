@@ -3,7 +3,7 @@ export const siteConfig = {
   legalName: 'Boca Pet Grooming LLC',
   url: 'https://www.bocapetgrooming.com',
   description:
-    'Stress-free, cage-free mobile dog grooming brought right to your driveway in Boca Raton, FL. One-on-one care for all breeds.',
+    'Cage-free mobile dog grooming in Boca Raton, FL. Boca Pet Grooming brings gentle, one-on-one baths and haircuts right to your driveway.',
   phoneDisplay: '(561) 555-0199',
   phoneSchema: '+1-561-555-0199',
   phoneHref: 'tel:+15615550199',
@@ -11,7 +11,12 @@ export const siteConfig = {
   email: 'hello@bocapetgrooming.com',
   formEndpoint: 'https://formspree.io/f/YOUR_FORM_ENDPOINT',
   priceRange: '$$',
-  hours: ['Mo-Sa 08:00-18:00'],
+  hours: {
+    schema: ['Mo-Sa 08:00-18:00'],
+    displayDays: 'Monday – Saturday',
+    displayTime: '8:00 AM – 6:00 PM',
+    note: 'By appointment only · Sunday Closed',
+  },
   serviceArea: ['East Boca', 'West Boca', 'Mizner Park', 'Boca Del Mar', 'Delray Beach'],
   services: [
     {
